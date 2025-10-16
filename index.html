@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sreejan Shrestha - Senior Frontend Developer</title>
+    <!-- Chosen Palette: Warm Neutrals -->
+    <!-- Application Structure Plan: The SPA is designed as an interactive dashboard with four main sections: Overview, Experience, Skills, and Projects, accessible via a sticky navigation bar. This structure allows non-linear exploration, enabling a user (e.g., a recruiter) to quickly access the most relevant information. The default "Overview" section provides a high-level summary with a skills distribution chart and career highlights. The "Experience" section uses an interactive vertical timeline for better storytelling of career progression. "Skills" are visually categorized for clarity, and "Projects" are presented in a modern card-based grid. This task-oriented design is more engaging and efficient for a user than a traditional, linear CV. -->
+    <!-- Visualization & Content Choices: 
+        - Career Timeline (Experience Section): Goal: Show change/growth. Method: Vertical timeline using HTML/Tailwind. Interaction: Hover effects. Justification: More visually engaging than a list for showing career progression. Library: Vanilla JS for potential future interactions.
+        - Skill Distribution (Overview Section): Goal: Organize/Compare. Method: Doughnut Chart. Interaction: Hover to see details. Justification: Provides a quick, quantitative summary of skill breadth. Library: Chart.js (Canvas).
+        - Skill Bars (Skills Section): Goal: Inform. Method: Styled HTML divs resembling progress bars. Interaction: Filtering by category. Justification: Visually represents proficiency and categorization of skills. Library: Vanilla JS.
+        - Project Cards (Projects Section): Goal: Organize/Showcase. Method: A responsive grid of cards. Interaction: Hover effects on cards. Justification: A modern, clean way to present a portfolio that is scannable and visually appealing. Library: N/A (HTML/Tailwind).
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF8;
+            color: #1a1a1a;
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+            position: relative;
+            padding-bottom: 4px;
+        }
+        .nav-link.active::after, .nav-link:hover::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #2563EB;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #DBEAFE;
+            border: 4px solid #3B82F6;
+        }
+        .chart-container {
+            position: relative;
+            margin-left: auto;
+            margin-right: auto;
+            max-width: 400px;
+            width: 100%;
+            height: 300px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="container mx-auto p-4 md:p-8 max-w-6xl">
+        
+        <header id="header" class="text-center md:text-left md:flex md:items-center md:justify-between mb-8">
+            <div>
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-800">Sreejan Shrestha</h1>
+                <p class="text-xl text-blue-600 font-medium mt-1">Senior Frontend Developer</p>
+                <div class="mt-4 flex items-center justify-center md:justify-start space-x-4 text-gray-600">
+                    <span class="flex items-center">
+                        <span class="mr-2">📍</span> Koteshwor, Kathmandu
+                    </span>
+                    <a href="mailto:im.sreejanshrestha@gmail.com" class="flex items-center hover:text-blue-600">
+                         <span class="mr-2">📧</span> im.sreejanshrestha@gmail.com
+                    </a>
+                    <a href="tel:+9779845298035" class="flex items-center hover:text-blue-600">
+                        <span class="mr-2">📞</span> +977 9845298035
+                    </a>
+                </div>
+            </div>
+            <div class="mt-6 md:mt-0">
+                <div class="w-28 h-28 bg-gradient-to-br from-blue-100 to-indigo-200 rounded-full mx-auto flex items-center justify-center">
+                    <span class="text-5xl font-bold text-blue-700">SS</span>
+                </div>
+            </div>
+        </header>
+
+        <nav id="navbar" class="sticky top-0 bg-white/80 backdrop-blur-md z-10 py-3 mb-8 border-b border-gray-200">
+            <ul class="flex justify-center space-x-6 md:space-x-8">
+                <li><a href="#overview" class="nav-link text-lg font-medium text-gray-700 hover:text-blue-600">Overview</a></li>
+                <li><a href="#experience" class="nav-link text-lg font-medium text-gray-700 hover:text-blue-600">Experience</a></li>
+                <li><a href="#skills" class="nav-link text-lg font-medium text-gray-700 hover:text-blue-600">Skills</a></li>
+                <li><a href="#projects" class="nav-link text-lg font-medium text-gray-700 hover:text-blue-600">Projects</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <section id="overview" class="mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 border-b-2 border-blue-500 pb-2 mb-6">Professional Overview</h2>
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-8">
+                    <div class="md:col-span-3">
+                         <h3 class="text-2xl font-semibold text-gray-700 mb-3">Summary</h3>
+                        <p class="text-lg text-gray-600 leading-relaxed">
+                            Senior Frontend Developer with over 8 years of experience, now actively expanding into full-stack development. As a passionate AI enthusiast, I leverage advanced prompt engineering and vibe coding not only to optimize frontend workflows but also to rapidly build and understand backend logic. My expertise in modern frameworks like Next.js, Vue.js, and React, combined with these AI-driven techniques, allows me to architect and create truly end-to-end, high-performance web applications.
+                        </p>
+                        <div class="mt-8 grid grid-cols-2 gap-4 text-center">
+                            <div class="bg-blue-50 p-4 rounded-lg shadow-sm">
+                                <p class="text-3xl font-bold text-blue-600">8+</p>
+                                <p class="text-gray-600">Years of Experience</p>
+                            </div>
+                             <div class="bg-blue-50 p-4 rounded-lg shadow-sm">
+                                <p class="text-3xl font-bold text-blue-600">AI</p>
+                                <p class="text-gray-600">Enthusiast & Full-Stack Aspirant</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:col-span-2">
+                        <h3 class="text-2xl font-semibold text-gray-700 mb-3 text-center">Skill Distribution</h3>
+                         <p class="text-center text-gray-500 mb-4">This chart provides a high-level view of my technical abilities, grouped by category. Hover over a segment to see the specific group.</p>
+                        <div class="chart-container">
+                            <canvas id="skillChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="experience" class="mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 border-b-2 border-blue-500 pb-2 mb-8">Career Journey</h2>
+                <p class="text-lg text-gray-600 leading-relaxed mb-8">My professional history demonstrates a consistent path of growth, from foundational design roles to senior development positions where I've led projects and mentored teams. Below is an interactive timeline of my career.</p>
+                <div class="relative border-l-2 border-blue-200 ml-4 pl-8">
+                    
+                </div>
+            </section>
+
+            <section id="skills" class="mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 border-b-2 border-blue-500 pb-2 mb-6">Technical Skills</h2>
+                <p class="text-lg text-gray-600 leading-relaxed mb-8">This section provides a detailed breakdown of my technical capabilities. You can filter the skills by category to focus on the technologies most relevant to your needs.</p>
+                <div class="flex justify-center space-x-2 mb-8" id="skill-filters">
+                    <button class="skill-filter-btn active bg-blue-600 text-white px-4 py-2 rounded-full" data-filter="all">All</button>
+                    <button class="skill-filter-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-full" data-filter="ai">AI & Development</button>
+                    <button class="skill-filter-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-full" data-filter="frameworks">Frameworks & State</button>
+                    <button class="skill-filter-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-full" data-filter="ui">UI & CSS</button>
+                    <button class="skill-filter-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-full" data-filter="tools">Tools & Design</button>
+                </div>
+                <div id="skill-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                </div>
+            </section>
+
+            <section id="projects" class="mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 border-b-2 border-blue-500 pb-2 mb-6">Selected Projects</h2>
+                <p class="text-lg text-gray-600 leading-relaxed mb-8">Here are some projects that highlight my ability to lead, architect, and develop high-quality web applications. They showcase my skills in UI/UX, API integration, and creating solutions for various industries from e-commerce to ed-tech.</p>
+                <div id="project-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                </div>
+            </section>
+            
+            <section id="education" class="mb-12">
+                 <h2 class="text-3xl font-bold text-gray-800 border-b-2 border-blue-500 pb-2 mb-6">Education & Certifications</h2>
+                 <p class="text-lg text-gray-600 leading-relaxed mb-8">My formal education and specialized training have provided a strong foundation for my career in web development.</p>
+                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                     <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                        <h3 class="text-xl font-semibold text-gray-700">Education</h3>
+                        <div id="education-list" class="mt-4 space-y-3"></div>
+                     </div>
+                      <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                        <h3 class="text-xl font-semibold text-gray-700">Certifications & Training</h3>
+                        <div id="certification-list" class="mt-4 space-y-3"></div>
+                     </div>
+                 </div>
+            </section>
+        </main>
+        
+        <footer class="text-center py-6 border-t border-gray-200 text-gray-500">
+            <p>&copy; 2025 Sreejan Shrestha. Interactive portfolio created with passion.</p>
+        </footer>
+    </div>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+
+        const experienceData = [
+            {
+                company: "Susankya Tech",
+                role: "Senior Frontend Developer",
+                period: "January 2020 – Present",
+                details: [
+                    "Spearheaded the frontend development of a major open SaaS product, utilizing Vue.js to build a modular and scalable user interface.",
+                    "Engineered and consumed RESTful APIs, enabling seamless data flow and integration with backend services for complex CRUD applications.",
+                    "Implemented modern frontend architectures using Tailwind CSS and SASS, resulting in a more efficient and maintainable codebase.",
+                    "Mentored junior developers on best practices for responsive design and component-based architecture."
+                ]
+            },
+            {
+                company: "Whitehat Agency",
+                role: "Senior Frontend Developer",
+                period: "June 2019 – April 2020",
+                details: [
+                    "Translated complex UI/UX designs from Figma and Adobe XD into pixel-perfect, responsive HTML, CSS (SASS), and JavaScript.",
+                    "Developed and customized WordPress themes using Elementor, enhancing client websites with custom functionalities.",
+                    "Performed monthly maintenance and support for high-traffic WordPress sites, ensuring security, performance, and plugin compatibility."
+                ]
+            },
+            {
+                company: "Genesis Web Technologies",
+                role: "Creative Frontend Web / UI Developer",
+                period: "Approx. 1.5 Years, ~2017 – 2019",
+                details: [
+                    "Developed intuitive user interfaces and web pages, focusing on user-centric design principles.",
+                    "Collaborated with the design team to create wireframes, mockups, and prototypes for various web projects."
+                ]
+            },
+            {
+                company: "Nepal Republic Media",
+                role: "Creative Frontend Web Designer",
+                period: "Approx. 1.5 Years, ~2016 – 2017",
+                details: [
+                    "Designed and developed frontend components for high-traffic news portals like `Nagariknews` and `MyRepublica`.",
+                    "Provided ongoing support and maintenance, ensuring optimal performance across all devices."
+                ]
+            },
+            {
+                company: "Biztechnologies Pvt. Ltd.",
+                role: "Frontend Web Designer",
+                period: "Approx. 1 Year, ~2015 – 2016",
+                details: [
+                    "Developed and maintained client websites, focusing on clean, maintainable code and responsive layouts.",
+                    "Worked closely with backend developers to integrate frontend components with server-side logic."
+                ]
+            },
+            {
+                company: "Responsive Pixel",
+                role: "Creative Frontend Web Designer",
+                period: "Approx. 2 Years, ~2013 – 2015",
+                details: [
+                    "Translated design mockups into interactive and responsive web pages using HTML, CSS, and jQuery.",
+                    "Specialized in early responsive design techniques to ensure optimal viewing across emerging mobile devices."
+                ]
+            }
+        ];
+
+        const skillsData = {
+            ai: [
+                { name: 'Prompt Engineering', level: 95 },
+                { name: 'Vibe Coding', level: 90 },
+            ],
+            frameworks: [
+                { name: 'Next.js', level: 85 },
+                { name: 'Vue.js (Vuex, Pinia)', level: 95 },
+                { name: 'React (Redux)', level: 90 },
+                { name: 'Vite', level: 88 },
+            ],
+            ui: [
+                { name: 'Tailwind CSS', level: 98 },
+                { name: 'Vuetify', level: 90 },
+                { name: 'Bootstrap', level: 95 },
+                { name: 'SASS/SCSS', level: 98 },
+            ],
+            tools: [
+                { name: 'Git', level: 95 },
+                { name: 'Figma', level: 90 },
+                { name: 'Adobe XD', level: 85 },
+                { name: 'WordPress', level: 88 },
+            ],
+            languages: [
+                { name: 'HTML5', level: 100 },
+                { name: 'CSS3', level: 100 },
+                { name: 'JavaScript (ES6+)', level: 95 },
+            ]
+        };
+
+        const projectsData = [
+            {
+                title: "Kiwiread",
+                role: "Lead Frontend Developer",
+                desc: "Architected the entire frontend for a comprehensive online test preparation platform (PTE, SAT). Led the project from initial UI/UX design and implementation through to final API integration."
+            },
+            {
+                title: "CMST",
+                role: "Frontend Developer",
+                desc: "Contributed to a SaaS product by developing key features for its user-facing dashboard using Vue.js and Tailwind CSS."
+            },
+            {
+                title: "LA-SANTE",
+                role: "Lead Frontend Developer",
+                desc: "Led the frontend development for a health and wellness e-commerce platform using Vue.js, SASS, and API Integration."
+            },
+            {
+                title: "Vision Craft",
+                role: "Frontend Developer",
+                desc: "Developed the complete frontend for an e-commerce website concept for selling eyeglasses, focusing on creating a responsive and intuitive user shopping experience. (Personal Project)"
+            },
+            {
+                title: "KMC Hospital",
+                role: "Frontend Developer",
+                desc: "Rebuilt the hospital's official website with WordPress, jQuery, and SCSS to improve information accessibility and implement a modern, responsive design."
+            }
+        ];
+        
+        const educationData = [
+            { degree: 'Diploma in GNIIT', institution: 'NIIT (2012–2015)'},
+            { degree: 'Intermediate Level – Education (HSEB)', institution: 'Makwanpur Multiple Campus (MMC) (2010–2012)'}
+        ];
+
+        const certificationData = [
+            { name: 'Diploma in Advanced Web Page Designing', from: 'Aptech' },
+            { name: 'Core and Advanced HTML, CSS & JavaScript Training', from: 'Halftone Designs' }
+        ];
+
+        const experienceContainer = document.querySelector('#experience .relative');
+        experienceData.forEach(job => {
+            const detailsHtml = job.details.map(d => `<li class="text-gray-600">${d}</li>`).join('');
+            const jobHtml = `
+                <div class="timeline-item mb-8">
+                    <h3 class="text-xl font-semibold text-gray-800">${job.role}</h3>
+                    <p class="font-medium text-blue-600">${job.company}</p>
+                    <p class="text-sm text-gray-500 mb-2">${job.period}</p>
+                    <ul class="list-disc list-inside space-y-1">
+                        ${detailsHtml}
+                    </ul>
+                </div>
+            `;
+            experienceContainer.innerHTML += jobHtml;
+        });
+
+        const projectList = document.getElementById('project-list');
+        projectsData.forEach(project => {
+            const projectHtml = `
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 hover:shadow-lg hover:border-blue-300 transition-all duration-300">
+                    <h3 class="text-xl font-bold text-gray-800">${project.title}</h3>
+                    <p class="font-semibold text-blue-600 mb-2">${project.role}</p>
+                    <p class="text-gray-600">${project.desc}</p>
+                </div>
+            `;
+            projectList.innerHTML += projectHtml;
+        });
+        
+        const educationList = document.getElementById('education-list');
+        educationData.forEach(edu => {
+             const eduHtml = `
+                <div>
+                    <p class="font-semibold text-gray-800">${edu.degree}</p>
+                    <p class="text-gray-600">${edu.institution}</p>
+                </div>`;
+            educationList.innerHTML += eduHtml;
+        });
+
+        const certificationList = document.getElementById('certification-list');
+        certificationData.forEach(cert => {
+            const certHtml = `
+                <div>
+                    <p class="font-semibold text-gray-800">${cert.name}</p>
+                    <p class="text-gray-600">${cert.from}</p>
+                </div>`;
+            certificationList.innerHTML += certHtml;
+        });
+
+        const skillList = document.getElementById('skill-list');
+        const renderSkills = (filter = 'all') => {
+            skillList.innerHTML = '';
+            for (const category in skillsData) {
+                if (filter === 'all' || filter === category) {
+                    skillsData[category].forEach(skill => {
+                        const skillHtml = `
+                            <div class="skill-item bg-white p-4 rounded-lg shadow-sm border border-gray-200" data-category="${category}">
+                                <div class="flex justify-between items-center mb-1">
+                                    <p class="font-medium text-gray-700">${skill.name}</p>
+                                    <p class="text-sm text-gray-500">${skill.level}%</p>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                    <div class="bg-blue-600 h-2.5 rounded-full" style="width: ${skill.level}%"></div>
+                                </div>
+                            </div>
+                        `;
+                        skillList.innerHTML += skillHtml;
+                    });
+                }
+            }
+        };
+
+        renderSkills();
+
+        const skillFilterBtns = document.querySelectorAll('.skill-filter-btn');
+        skillFilterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                skillFilterBtns.forEach(b => b.classList.remove('active', 'bg-blue-600', 'text-white'));
+                btn.classList.add('active', 'bg-blue-600', 'text-white');
+                renderSkills(btn.dataset.filter);
+            });
+        });
+
+        const ctx = document.getElementById('skillChart').getContext('2d');
+        const skillChart = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['AI & Development', 'Frameworks & State', 'UI & CSS', 'Tools & Design', 'Languages'],
+                datasets: [{
+                    label: 'Skills',
+                    data: [
+                        skillsData.ai.length, 
+                        skillsData.frameworks.length, 
+                        skillsData.ui.length, 
+                        skillsData.tools.length,
+                        skillsData.languages.length
+                    ],
+                    backgroundColor: [
+                        '#3B82F6',
+                        '#1D4ED8',
+                        '#60A5FA',
+                        '#93C5FD',
+                        '#BFDBFE'
+                    ],
+                    borderColor: '#FDFBF8',
+                    borderWidth: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 15,
+                            boxWidth: 12,
+                            font: {
+                                size: 14
+                            }
+                        }
+                    },
+                    tooltip: {
+                        padding: 10,
+                        titleFont: {
+                            size: 16
+                        },
+                        bodyFont: {
+                            size: 14
+                        }
+                    }
+                }
+            }
+        });
+        
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('main section');
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.4
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href').substring(1) === entry.target.id) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+        navLinks.forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    });
+    </script>
+</body>
+</html>
